@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rick and Morty - Hacker da Cidadela - Modo Evil</title>
+<style>
+  :root {
+    --neon-green: #39ff14;
+    --neon-cyan: #00ffcc;
+    --neon-yellow: #ffcc00;
+    --bg-dark: #0a0a0a;
+    --bg-light: #f0f0f0;
+    --bg-int: #101020;
+    --text-dark: #39ff14;
+    --text-light: #101020;
+    --glitch-red: #ff0033;
+    --glitch-cyan: #00ffff;
+  }
+
+  /* Temas */
+  body[data-theme="noite"] {
+    background: var(--bg-dark);
+    color: var(--neon-green);
+  }
+
+  body[data-theme="luz"] {
+    background: var(--bg-light);
+    color: var(--text-light);
+  }
+
+  body[data-theme="interdimensional"] {
+    background: var(--bg-int);
+    color: var(--neon-cyan);
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+
+  header {
+    background-color: var(--bg-dark);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--neon-cyan);
+    user-select: none;
+  }
+
+  header h1 {
+    font-size: 2.5em;
+    text-shadow:
+      0 0 5px var(--neon-cyan),
+      0 0 10px var(--neon-cyan),
+      0 0 20px var(--neon-cyan);
+    color: var(--neon-cyan);
+  }
+
+  /* Glitch animation */
+  @keyframes glitch-anim {
+    0% {
+      text-shadow:
+        2px 0 var(--glitch-red),
+        -2px 0 var(--glitch-cyan);
+      transform: translate(0);
+    }
+    20% {
+      text-shadow:
+        -2px 0 var(--glitch-red),
+        2px 0 var(--glitch-cyan);
+      transform: translate(-1px, 1px);
+    }
+    40% {
+      text-shadow:
+        2px 0 var(--glitch-red),
+        -2px 0 var(--glitch-cyan);
+      transform: translate(1px, -1px);
+    }
+    60% {
+      text-shadow:
+        -2px 0 var(--glitch-red),
+        2px 0 var(--glitch-cyan);
+      transform: translate(-1px, -1px);
+    }
+    80% {
+      text-shadow:
+        2px 0 var(--glitch-red),
+        -2px 0 var(--glitch-cyan);
+      transform: translate(1px, 1px);
+    }
+    100% {
+      text-shadow:
+        -2px 0 var(--glitch-red),
+        2px 0 var(--glitch-cyan);
+      transform: translate(0);
+    }
+  }
+
+  button.glitch {
+    background: none;
+    border: 2px solid var(--neon-green);
+    color: var(--neon-green);
+    padding: 12px 25px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 1em;
+    transition: color 0.3s, border-color 0.3s;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  button.glitch:hover {
+    animation: glitch-anim 1s infinite;
+    border-color: var(--neon-yellow);
+    color: var(--neon-yellow);
+  }
+
+  .section {
+    padding: 30px;
+    border-bottom: 1px dashed var(--neon-green);
+    max-width: 800px;
+    margin: auto;
+  }
+
+  .warning {
+    background-color: var(--glitch-red);
+    padding: 15px;
+    color: black;
+    font-weight: bold;
+    text-align: center;
+    border: 2px dashed var(--neon-cyan);
+    margin-bottom: 20px;
+    user-select: none;
+  }
+
+  textarea {
+    width: 100%;
+    max-width: 100%;
+    height: 100px;
+    background-color: #111;
+    color: var(--neon-green);
+    border: 2px solid var(--neon-green);
+    padding: 10px;
+    font-size: 1em;
+    font-family: 'Courier New', monospace;
+    resize: vertical;
+  }
+
+  .rick-speech {
+    display: none;
+    text-align: center;
+    margin-top: 15px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    color: var(--neon-yellow);
+    font-size: 1.5em;
+    animation: glitch-anim 1s infinite alternate;
+    user-select: none;
+    border: 1px solid var(--neon-yellow);
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .character-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 10px;
+    justify-content: center;
+  }
+
+  .character-card {
+    background-color: #111;
+    padding: 10px;
+    border: 1px solid var(--neon-green);
+    width: 140px;
+    text-align: center;
+    box-shadow:
+      0 0 5px var(--neon-green),
+      inset 0 0 10px var(--neon-green);
+    user-select: none;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.8em;
+    color: #666;
+    background-color: var(--bg-dark);
+    user-select: none;
+  }
+
+  /* Theme switcher */
+  .theme-switcher {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  select {
+    background: var(--bg-dark);
+    color: var(--neon-green);
+    border: 2px solid var(--neon-green);
+    padding: 8px 12px;
+    font-size: 1em;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    user-select: none;
+  }
+
+  /* Nova seção imagens */
+  .image-section {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+
+  .image-section img {
+    width: 150px;
+    border: 2px solid var(--neon-green);
+    box-shadow: 0 0 10px var(--neon-green);
+    user-select: none;
+  }
+</style>
+</head>
+<body data-theme="interdimensional">
+
+<header>
+  <h1>🧪 Hacker Interdimensional da Cidadela - Modo Evil</h1>
+</header>
+
+<div class="section warning">
+  ⚠️ Jamais acesse portais ilegais como <b>rickflixgratis.com</b>. Você pode acabar na dimensão dos Jerry dominantes!
+</div>
+
+<div class="theme-switcher">
+  <label for="themeSelect">Tema: </label>
+  <select id="themeSelect" aria-label="Escolha o tema">
+    <option value="noite">Modo Noite</option>
+    <option value="luz">Modo Luz</option>
+    <option value="interdimensional" selected>Modo Interdimensional</option>
+  </select>
+</div>
+
+<div class="section">
+  <h2>🌌 Sobre a série Rick and Morty</h2>
+  <p><strong>Rick and Morty</strong> é uma animação de ficção científica criada por Justin Roiland e Dan Harmon. A série acompanha Rick Sanchez, um cientista genial e alcoólatra, e seu neto Morty em aventuras insanas por universos paralelos e dimensões alternativas, sempre com humor ácido, crítica social e conceitos científicos complexos.</p>
+</div>
+
+<div class="section">
+  <h2>🧠 Teorias Interdimensionais</h2>
+  <ul>
+    <li><strong>Rick não é do universo original de Morty:</strong> várias pistas indicam que Rick C-137 está com um Morty que não é o seu Morty original.</li>
+    <li><strong>Evil Morty é o verdadeiro herói:</strong> Ele busca libertar os Mortys do controle opressor do Conselho dos Ricks.</li>
+    <li><strong>Birdperson vive em diversas dimensões:</strong> lidera uma resistência multiversal contra o Conselho dos Ricks.</li>
+    <li><strong>Summer herdará o legado de Rick:</strong> será a próxima supergênia e protagonista em futuras realidades.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>👽 Personagens principais e mais legais</h2>
+  <div class="character-list">
+    <div class="character-card">Rick Sanchez</div>
+    <div class="character-card">Morty Smith</div>
+    <div class="character-card">Summer Smith</div>
+    <div class="character-card">Beth Smith</div>
+    <div class="character-card">Jerry Smith</div>
+    <div class="character-card">Evil Morty</div>
+    <div class="character-card">Birdperson</div>
+    <div class="character-card">Mr. Meeseeks</div>
+    <div class="character-card">Unity</div>
+    <div class="character-card">Snowball</div>
+  </div>
+</div>
+
+<!-- Nova seção das imagens adicionada aqui -->
+<div class="section">
+  <h2>🖼️ Rick & Morty Visual</h2>
+  <div class="image-section">
+    <img src="https://rickandmortyapi.com/api/character/avatar/1.jpeg" alt="Rick Sanchez" />
+    <img src="https://rickandmortyapi.com/api/character/avatar/2.jpeg" alt="Morty Smith" />
+  </div>
+</div>
+
+<div class="section">
+  <h2>💬 Qual o seu personagem favorito?</h2>
+  <textarea id="comment" placeholder="Digite sua opinião interdimensional..."></textarea><br/>
+  <button class="glitch" id="commentBtn">Comentar</button>
+  <div class="rick-speech" id="rickTalk">Wubba Lubba Dub-Dub!</div>
+</div>
+
+<div class="section">
+  <h2>🔁 Gerador de frases do Rick</h2>
+  <button class="glitch" id="phraseBtn">Gerar frase aleatória</button>
+  <p id="fraseRick" style="margin-top: 15px; text-align:center; font-style: italic;"></p>
+</div>
+
+<footer>
+    Criado por um hacker da Cidadela. C-137 Approved™.
+    <br><br>
+    <a href="politica.html">Política de Privacidade</a>
+  </footer>
+
+<!-- Sons -->
+<audio id="somRick" src="https://www.myinstants.com/media/sounds/rick-wubbalubbadubdub.mp3"></audio>
+<audio id="somBurp" src="https://www.myinstants.com/media/sounds/burp-sound.mp3"></audio>
+<audio id="musicaAbertura" src="https://dl.sndup.net/xs38/RickandMortyIntro.mp3" autoplay loop></audio>
+<audio id="portal" src="https://dl.sndup.net/bdwz/portal.mp3"></audio>
+
+<script>
+  // Frases do Rick
+  const frases = [
+    "Eu sou o cientista mais inteligente do universo, Morty!",
+    "Nada importa, Morty. Somos apenas partículas flutuando no espaço!",
+    "Não pense demais, apenas beba!",
+    "A vida é curta... especialmente quando você mexe com o Conselho dos Ricks!",
+    "Morty, a realidade é uma ilusão, o universo é um holograma!",
+    "Toque o chão, coma alguma gosma, seja livre!"
+  ];
+
+  // Som e bordão ao comentar
+  const commentBtn = document.getElementById('commentBtn');
+  const rickTalk = document.getElementById('rickTalk');
+  const somRick = document.getElementById('somRick');
+  const somBurp = document.getElementById('somBurp');
+  const commentInput = document.getElementById('comment');
+
+  commentBtn.addEventListener('click', () => {
+    if(commentInput.value.trim() === '') {
+      alert('Digite alguma coisa, parceiro!');
+      return;
+    }
+    rickTalk.style.display = 'block';
+    somRick.play();
+    setTimeout(() => {
+      rickTalk.style.display = 'none';
+    }, 3500);
+  });
+
+  // Gerar frase com som de portal e som burp aleatório
+  const phraseBtn = document.getElementById('phraseBtn');
+  const fraseRick = document.getElementById('fraseRick');
+  const portalSound = document.getElementById('portal');
+
+  phraseBtn.addEventListener('click', () => {
+    const idx = Math.floor(Math.random() * frases.length);
+    fraseRick.textContent = `"${frases[idx]}"`;
+    portalSound.play();
+
+    // 50% chance tocar burp
+    if(Math.random() < 0.5) {
+      somBurp.play();
+    }
+  });
+
+  // Switch de tema
+  const themeSelect = document.getElementById('themeSelect');
+  themeSelect.addEventListener('change', (e) => {
+    document.body.setAttribute('data-theme', e.target.value);
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
